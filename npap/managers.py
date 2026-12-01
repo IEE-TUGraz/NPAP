@@ -77,6 +77,7 @@ class PartitioningManager:
 
     def _register_default_strategies(self) -> None:
         """Register built-in partitioning strategies."""
+        from npap.partitioning.attribute import AttributePartitioning
         from npap.partitioning.electrical import ElectricalDistancePartitioning
         from npap.partitioning.geographical import GeographicalPartitioning
         from npap.partitioning.va_geographical import (
@@ -155,6 +156,10 @@ class PartitioningManager:
         self._strategies["va_electrical_hierarchical"] = VAElectricalDistancePartitioning(
             algorithm="hierarchical"
         )
+
+        # Attribute-based partitioning strategies (group by an existing node attribute)
+        self._strategies["attribute_bidding_zone"] = AttributePartitioning(attribute="bidding_zone")
+        self._strategies["attribute_country"] = AttributePartitioning(attribute="country")
 
         log_debug("Registered default partitioning strategies", LogCategory.MANAGER)
 

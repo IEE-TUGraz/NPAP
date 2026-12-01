@@ -5,6 +5,9 @@ This module provides strategies for partitioning network graphs into clusters.
 
 Strategies
 ----------
+AttributePartitioning
+    Partition by the value of an existing categorical node attribute
+    (e.g. bidding zone, country), optionally split by AC island.
 GeographicalPartitioning
     Partition based on geographical coordinates using various algorithms
     (kmeans, kmedoids, dbscan, hdbscan, hierarchical).
@@ -16,12 +19,14 @@ VAElectricalDistancePartitioning
     Voltage-aware electrical distance partitioning with AC island awareness.
 """
 
+from .attribute import AttributePartitioning
 from .electrical import ElectricalDistancePartitioning
 from .geographical import GeographicalPartitioning
 from .va_electrical import VAElectricalDistancePartitioning
 from .va_geographical import VAGeographicalPartitioning
 
 __all__ = [
+    "AttributePartitioning",
     "ElectricalDistancePartitioning",
     "GeographicalPartitioning",
     "VAElectricalDistancePartitioning",
