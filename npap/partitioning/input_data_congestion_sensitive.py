@@ -7,18 +7,16 @@ import numpy as np
 from networkx.linalg.graphmatrix import adjacency_matrix
 from scipy.linalg import LinAlgError, solve
 
+from npap._logging import LogCategory, log_debug, log_info, log_warning
 from npap.exceptions import PartitioningError, ValidationError
 from npap.interfaces import EdgeType, PartitioningStrategy
-from npap.logging import LogCategory, log_debug, log_info
 from npap.utils import (
     create_partition_map,
-    run_kmedoids,
     run_hierarchical,
+    run_kmedoids,
     validate_partition,
     with_runtime_config,
 )
-
-from npap.logging import log_warning
 
 
 @dataclass

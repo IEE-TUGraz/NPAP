@@ -102,7 +102,7 @@ See [Data Loading](data-loading.md) for detailed documentation.
 
 ## Partitioning Strategies
 
-NPAP provides four families of partitioning strategies:
+NPAP provides five families of partitioning strategies:
 
 ### Geographical Partitioning
 
@@ -173,6 +173,19 @@ Clusters nodes based on nodal prices (LMP) or price profiles.
 | `lmp_hierarchical_connected` | Hierarchical | Spatially contiguous price-based clustering |
 
 **Required attributes**: Nodes: `lmp`
+
+### Attribute-Based Partitioning
+
+Groups nodes by the value of an existing categorical node attribute (e.g. bidding zone, country). The number of clusters is given by the data, so `n_clusters` is not used. Nodes with the same value in different AC islands are split into separate clusters.
+
+| Strategy | Attribute |
+|----------|-----------|
+| `attribute_bidding_zone` | `bidding_zone` |
+| `attribute_country` | `country` |
+
+Other attributes can be used by registering an {py:class}`~npap.partitioning.AttributePartitioning` instance. See [Attribute Partitioning](partitioning/attribute.md).
+
+**Required node attributes**: the chosen attribute (e.g. `bidding_zone`)
 
 ### Choosing a Partitioning Strategy
 
@@ -247,7 +260,7 @@ profile = AggregationProfile(
         "p_max": "sum",
     },
     default_node_strategy="sum",
-    default_edge_strategy="average"
+    default_edge_strategy="average",
 )
 
 aggregated = manager.aggregate(profile=profile)

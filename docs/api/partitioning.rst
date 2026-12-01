@@ -37,6 +37,11 @@ Voltage-Aware Partitioning
 Locational Marginal Price Partitioning
 --------------------------------------
 .. automodule:: npap.partitioning.locational_marginal_price
+
+Attribute-Based Partitioning
+----------------------------
+
+.. automodule:: npap.partitioning.attribute
    :members:
    :show-inheritance:
    :no-index:

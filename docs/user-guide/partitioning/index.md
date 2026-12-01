@@ -1,6 +1,6 @@
 # Partitioning
 
-Partitioning divides a network into clusters of nodes based on distance metrics. NPAP provides four partitioning strategy families, each suited for different use cases.
+Partitioning divides a network into clusters of nodes based on distance metrics. NPAP provides five partitioning strategy families, each suited for different use cases.
 
 ## Overview
 
@@ -11,6 +11,7 @@ Partitioning divides a network into clusters of nodes based on distance metrics.
 | VA Geographical                  | Geographical + Voltage aware      | Multi-voltage-level networks              |
 | VA Electrical                    | PTDF + Voltage aware              | Multi-voltage-level electrical clustering |
 | Locational Marginal Prices (LMP) | Duals of nodal balance constraint | Congestion sensitive clustering           |
+| Attribute | Existing node attribute    | Predefined regions (bidding zones, countries) |
 
 ## Basic Usage
 
@@ -23,10 +24,7 @@ manager = npap.PartitionAggregatorManager()
 manager.load_data("networkx_direct", graph=G)
 
 # Partition the network
-partition_result = manager.partition(
-    strategy="geographical_kmeans",
-    n_clusters=10
-)
+partition_result = manager.partition(strategy="geographical_kmeans", n_clusters=10)
 ```
 
 The result is a {py:class}`~npap.PartitionResult` object:
@@ -51,6 +49,7 @@ electrical
 locational_marginal_price
 va-geographical
 va-electrical
+attribute
 ```
 
 ## AC-Island Awareness
@@ -124,6 +123,7 @@ flowchart TD
 | Multi-voltage network           | `va_geographical_kmedoids_haversine`                |
 | Unknown cluster count           | `geographical_dbscan_*` or `geographical_hdbscan_*` |
 | Identification of Bidding Zones | `lmp_hierarchical_connected`                     |
+| Predefined regions (e.g. bidding zones) | `attribute_bidding_zone`, `attribute_country` |
 
 ### Performance Comparison
 
@@ -143,11 +143,11 @@ All geographical partitioning strategies share a common configuration:
 from npap.partitioning import GeographicalConfig
 
 config = GeographicalConfig(
-    random_state=42,              # Reproducibility
-    max_iter=300,                 # K-Means iterations
-    n_init=10,                    # K-Means initializations
+    random_state=42,  # Reproducibility
+    max_iter=300,  # K-Means iterations
+    n_init=10,  # K-Means initializations
     hierarchical_linkage="ward",  # Hierarchical linkage
-    infinite_distance=1e4         # AC island separation
+    infinite_distance=1e4,  # AC island separation
 )
 ```
 
@@ -157,9 +157,7 @@ Electrical strategies have their own configuration:
 from npap.partitioning import ElectricalDistanceConfig
 
 config = ElectricalDistanceConfig(
-    zero_reactance_replacement=1e-5,
-    regularization_factor=1e-10,
-    infinite_distance=1e4
+    zero_reactance_replacement=1e-5, regularization_factor=1e-10, infinite_distance=1e4
 )
 ```
 

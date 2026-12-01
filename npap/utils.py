@@ -313,6 +313,91 @@ def validate_partition(
 
 
 # =============================================================================
+# AC-ISLAND UTILITIES
+# =============================================================================
+
+
+def has_ac_island_data(
+    graph: nx.Graph, nodes: list[Any], ac_island_attr: str = "ac_island"
+) -> bool:
+    """
+    Check whether all nodes carry an AC island attribute.
+
+    AC island data is set by the ``va_loader`` when loading power system data
+    with DC links. Strategies use this check to decide whether AC-island
+    awareness should be applied automatically.
+
+    Parameters
+    ----------
+    graph : nx.Graph
+        NetworkX graph.
+    nodes : list[Any]
+        List of node IDs to check.
+    ac_island_attr : str, default='ac_island'
+        Node attribute name containing the AC island ID.
+
+    Returns
+    -------
+    bool
+        True if all nodes have the AC island attribute, False otherwise.
+    """
+    return all(ac_island_attr in graph.nodes[node] for node in nodes)
+
+
+def extract_ac_islands(
+    graph: nx.Graph,
+    nodes: list[Any],
+    ac_island_attr: str = "ac_island",
+    strategy_name: str | None = None,
+) -> list[Any]:
+    """
+    Extract AC island IDs for the given nodes.
+
+    Parameters
+    ----------
+    graph : nx.Graph
+        NetworkX graph.
+    nodes : list[Any]
+        List of node IDs (output order follows this list).
+    ac_island_attr : str, default='ac_island'
+        Node attribute name containing the AC island ID.
+    strategy_name : str, optional
+        Strategy name for error messages.
+
+    Returns
+    -------
+    list[Any]
+        AC island ID for each node, in the order of ``nodes``.
+
+    Raises
+    ------
+    PartitioningError
+        If any node is missing the AC island attribute (or it is None).
+    """
+    from npap.exceptions import PartitioningError
+
+    ac_islands = []
+    missing_nodes = []
+
+    for node in nodes:
+        ac_island = graph.nodes[node].get(ac_island_attr)
+        if ac_island is None:
+            missing_nodes.append(node)
+        ac_islands.append(ac_island)
+
+    if missing_nodes:
+        sample = missing_nodes[:5]
+        raise PartitioningError(
+            f"AC-island-aware partitioning requires '{ac_island_attr}' attribute "
+            f"on all nodes. {len(missing_nodes)} node(s) are missing this attribute "
+            f"(first few: {sample}). Use 'va_loader' to automatically detect AC islands.",
+            strategy=strategy_name,
+        )
+
+    return ac_islands
+
+
+# =============================================================================
 # CLUSTERING ALGORITHMS
 # =============================================================================
 

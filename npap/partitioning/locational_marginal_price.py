@@ -6,9 +6,9 @@ import networkx as nx
 import numpy as np
 from sklearn.metrics.pairwise import euclidean_distances
 
+from npap._logging import LogCategory, log_debug, log_info
 from npap.exceptions import PartitioningError
 from npap.interfaces import PartitioningStrategy
-from npap.logging import LogCategory, log_debug, log_info
 from npap.utils import (
     create_partition_map,
     validate_partition,

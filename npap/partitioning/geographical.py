@@ -4,12 +4,14 @@ from typing import Any
 import networkx as nx
 import numpy as np
 
+from npap._logging import LogCategory, log_debug, log_info, log_warning
 from npap.exceptions import PartitioningError
 from npap.interfaces import PartitioningStrategy
-from npap.logging import LogCategory, log_debug, log_info, log_warning
 from npap.utils import (
     compute_geographical_distances,
     create_partition_map,
+    extract_ac_islands,
+    has_ac_island_data,
     run_dbscan,
     run_hdbscan,
     run_hierarchical,
@@ -654,9 +656,8 @@ class GeographicalPartitioning(PartitioningStrategy):
         """
         Check if the graph has AC island data on nodes.
 
-        AC island data is automatically detected by checking for the 'ac_island'
-        attribute on nodes, which is set by the VoltageAwareStrategy (va_loader)
-        when loading power system data with DC links.
+        Thin wrapper around :func:`npap.utils.has_ac_island_data` using this
+        strategy's ``ac_island_attr``.
 
         Parameters
         ----------
@@ -670,14 +671,14 @@ class GeographicalPartitioning(PartitioningStrategy):
         bool
             True if all nodes have the ac_island attribute, False otherwise.
         """
-        for node in nodes:
-            if self.ac_island_attr not in graph.nodes[node]:
-                return False
-        return True
+        return has_ac_island_data(graph, nodes, self.ac_island_attr)
 
     def _extract_ac_islands(self, graph: nx.Graph, nodes: list[Any]) -> np.ndarray:
         """
         Extract AC island IDs from graph nodes.
+
+        Thin wrapper around :func:`npap.utils.extract_ac_islands` using this
+        strategy's ``ac_island_attr``.
 
         Parameters
         ----------
@@ -696,25 +697,9 @@ class GeographicalPartitioning(PartitioningStrategy):
         PartitioningError
             If any node is missing the ac_island attribute.
         """
-        ac_islands = []
-        missing_nodes = []
-
-        for node in nodes:
-            ac_island = graph.nodes[node].get("ac_island")
-            if ac_island is None:
-                missing_nodes.append(node)
-            ac_islands.append(ac_island)
-
-        if missing_nodes:
-            sample = missing_nodes[:5]
-            raise PartitioningError(
-                f"AC-island-aware partitioning requires 'ac_island' attribute "
-                f"on all nodes. {len(missing_nodes)} node(s) are missing this attribute "
-                f"(first few: {sample}). Use 'va_loader' to automatically detect AC islands.",
-                strategy=self._get_strategy_name(),
-            )
-
-        return np.array(ac_islands)
+        return np.array(
+            extract_ac_islands(graph, nodes, self.ac_island_attr, self._get_strategy_name())
+        )
 
     def _build_ac_island_aware_distance_matrix(
         self,
