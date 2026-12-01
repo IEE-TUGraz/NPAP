@@ -78,7 +78,7 @@ Load networks from CSV files, NetworkX graphs, or voltage-aware power system for
 :link: partitioning/index
 :link-type: doc
 
-Geographical, electrical, and voltage-aware partitioning strategies.
+Geographical, electrical, voltage-aware, and attribute-based partitioning strategies.
 :::
 
 :::{grid-item-card} Aggregation

@@ -33,3 +33,11 @@ Voltage-Aware Partitioning
    :members:
    :show-inheritance:
    :no-index:
+
+Attribute-Based Partitioning
+----------------------------
+
+.. automodule:: npap.partitioning.attribute
+   :members:
+   :show-inheritance:
+   :no-index:

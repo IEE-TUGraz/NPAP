@@ -1,6 +1,6 @@
 # Partitioning
 
-Partitioning divides a network into clusters of nodes based on distance metrics. NPAP provides four partitioning strategy families, each suited for different use cases.
+Partitioning divides a network into clusters of nodes based on distance metrics. NPAP provides five partitioning strategy families, each suited for different use cases.
 
 ## Overview
 
@@ -10,6 +10,7 @@ Partitioning divides a network into clusters of nodes based on distance metrics.
 | Electrical | PTDF-based                 | Electrical behavior clustering            |
 | VA Geographical | Geographical + Voltage aware | Multi-voltage-level networks              |
 | VA Electrical | PTDF + Voltage aware       | Multi-voltage-level electrical clustering |
+| Attribute | Existing node attribute    | Predefined regions (bidding zones, countries) |
 
 ## Basic Usage
 
@@ -46,6 +47,7 @@ geographical
 electrical
 va-geographical
 va-electrical
+attribute
 ```
 
 ## AC-Island Awareness
@@ -118,6 +120,7 @@ flowchart TD
 | Electrical behavior grouping | `electrical_kmedoids` |
 | Multi-voltage network        | `va_geographical_kmedoids_haversine` |
 | Unknown cluster count        | `geographical_dbscan_*` or `geographical_hdbscan_*` |
+| Predefined regions (e.g. bidding zones) | `attribute_bidding_zone`, `attribute_country` |
 
 ### Performance Comparison
 
