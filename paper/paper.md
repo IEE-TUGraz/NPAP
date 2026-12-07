@@ -55,10 +55,10 @@ aggregation algorithms into a single, reusable Python library that has become a 
 in many energy system optimization modeling frameworks. Before tsam, modelers implemented these
 methods individually and ad hoc for each project, challenging reusability and comparability.
 
-This is exactly where the research on spatial complexity reduction is at: While there is some
+This is exactly where the research on spatial complexity reduction is now: while some
 research on network partitioning [@frysztacki_comparison_2022] and aggregation
-[@colonetti_ward_2025] methods available, there exists no standalone tool that brings all methods
-together and is easy to use, extend, and does not rely on framework-specific data structures. NPAP
+[@colonetti_ward_2025] methods is available, no standalone tool exists that brings all methods
+together, is easy to use and extend, and does not rely on framework-specific data structures. NPAP
 fills this gap as a standalone package that works with any NetworkX [@NetworkX] graph. The target
 audience includes power systems researchers, energy modelers, network analysts, and more broadly,
 anyone interested in reducing the spatial complexity of a graph.
@@ -79,20 +79,20 @@ cannot leverage these implementations without significant adaptation to the core
 The analogy with temporal complexity reduction and the tsam package [@Hoffmann2022] is instructive.
 NPAP extends this paradigm to the spatial dimension. Its unique contributions include:
 
-* Standalone Architecture: A pip-installable library decoupled from any specific energy system modeling framework.
+* Standalone Architecture: A pip-installable library decoupled from any specific energy system modeling framework
 * Extensibility: A strategy pattern architecture that allows new functionalities to be added without
-modifying core code.
+modifying core code
 * Pipeline Control: An explicit conceptual separation between partitioning and aggregation, enabling
-rigorous control over each stage of the reduction pipeline.
+rigorous control over each stage of the reduction pipeline
 * Advanced Physical Constraints: Built-in support for voltage-aware and AC-island-aware partitioning
-for real-world electricity networks.
+for real-world electricity networks
 
 # Pipeline architecture
 
 ![NPAP pipeline architecture. \label{fig:pipeline}](figures/pipeline-architecture-JOSS.svg){width=100%}
 
-The full NPAP pipeline is shown in Figure \ref{fig:pipeline}. Initially, NPAP performs two stages,
-preparing the network graph. In the first stage, data is loaded and a NetworkX graph — used for the
+The full NPAP pipeline is shown in Figure \ref{fig:pipeline}. Initially, NPAP performs two stages to
+prepare the network graph. In the first stage, data is loaded and a NetworkX graph — used for the
 reduction process — is created and validated. In the second stage, NPAP provides optional
 pre-processing steps that prepare the network graph for the reduction process. The network can be
 illustrated throughout the pipeline using the visualization component.
@@ -118,8 +118,8 @@ The next section explains the software design in more detail.
 
 A broad overview of NPAP’s design is shown in Figure \ref{fig:design}. The whole workflow is
 orchestrated and accessed by the `PartitionAggregatorManager`. NPAP follows a strategy pattern with
-five categories — data loading, partitioning, topology aggregation, physical aggregation, and property
-aggregation — all orchestrated by three manager classes, shown at the bottom of the Figure. New
+five categories—data loading, partitioning, topology aggregation, physical aggregation, and property
+aggregation—all orchestrated by three manager classes, shown at the bottom of the Figure. New
 strategies inherit from abstract base classes and register with their respective managers, enabling
 users to seamlessly add custom strategies without modifying core code. We chose this strategy pattern
 over a monolithic, flag-driven implementation to keep methods self-contained and make contributing new
@@ -134,9 +134,9 @@ input data, partitioning, and the aggregation processes in more detail.
 ## Data loading and pre-processing
 
 As NPAP is designed to work with NetworkX graphs, they can be directly passed as input data,
-facilitating an easy integration into other frameworks or software. Besides, NPAP currently
-supports importing data from CSV files with two main strategies. The first one works with general
-node and edge data targeting generic graph structures. The second one is a domain-dependent strategy
+facilitating an easy integration into other frameworks or software. In addition, NPAP
+supports importing data from CSV files with two main strategies. The first works with general
+node and edge data targeting generic graph structures. The second is a domain-dependent strategy
 focused on power grids and includes buses, lines, transformers, converters, and DC links.
 User-specific data loading strategies can be registered easily, as shown in Figure \ref{fig:design}. Afterward, optional pre-processing steps are carried out through the `PartitionAggregatorManager`,
 such as the aggregation of parallel edges. For power grids, voltage-level grouping separates the
@@ -189,7 +189,7 @@ and aggregation strategies, and passes the result back to PyPSA's existing clust
 This showcases how NPAP’s framework-agnostic design can be leveraged by existing tools without changing
 their original data model.
 
-[^1]: https://github.com/PyPSA/PyPSA/pull/1568
+[^1]: <https://github.com/PyPSA/PyPSA/pull/1568>
 
 We further utilized this implementation to demonstrate NPAP’s usability and scalability by applying
 it to the full pan-European transmission network [@Xiong2025;@Xiong2026], comprising around 6,800 nodes and
