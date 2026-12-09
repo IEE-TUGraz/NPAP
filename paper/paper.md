@@ -27,6 +27,10 @@ affiliations:
   - name: Research Center ENERGETIC, Graz University of Technology, Rechbauerstraße 12, Graz, Austria
     index: 2
 date: 26 October 2026
+reviewers:
+  - github: amcandio
+    name: Alejandro Candioti
+    orcid: 0009-0001-7643-7618
 bibliography: paper.bib
 ---
 
