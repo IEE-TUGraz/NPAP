@@ -37,8 +37,8 @@ abstract: >-
 repository-code: "https://github.com/IEE-TUGraz/NPAP"
 url: "https://npap.readthedocs.io"
 license: MIT
-version: 1.1.0
-date-released: "2026-08-15"
+version: 1.1.2
+date-released: "2026-12-14"
 
 keywords:
   - network partitioning
